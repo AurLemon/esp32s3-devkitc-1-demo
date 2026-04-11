@@ -3,23 +3,23 @@
 #include <U8g2lib.h>
 
 namespace {
-constexpr uint8_t kI2cSdaPin = 4;
-constexpr uint8_t kI2cSclPin = 5;
-constexpr uint8_t kOledAddress = 0x3C;
-constexpr uint8_t kBuzzerPin = 6;
-constexpr uint32_t kBeepIntervalMs = 2000;
-constexpr uint32_t kBeepDurationMs = 300;
+  constexpr uint8_t kI2cSdaPin = 4;
+  constexpr uint8_t kI2cSclPin = 5;
+  constexpr uint8_t kOledAddress = 0x3C;
+  constexpr uint8_t kBuzzerPin = 6;
+  constexpr uint32_t kBeepIntervalMs = 2000;
+  constexpr uint32_t kBeepDurationMs = 300;
 
-U8G2_SSD1306_128X64_NONAME_F_HW_I2C display(U8G2_R0, U8X8_PIN_NONE);
+  U8G2_SSD1306_128X64_NONAME_F_HW_I2C display(U8G2_R0, U8X8_PIN_NONE);
 
-void showHelloLemon() {
-  display.clearBuffer();
-  display.setFont(u8g2_font_ncenB14_tr);
-  display.drawStr(18, 28, "Hello");
-  display.drawStr(18, 52, "Lemon");
-  display.sendBuffer();
+  void showHelloLemon() {
+    display.clearBuffer();
+    display.setFont(u8g2_font_ncenB14_tr);
+    display.drawStr(18, 28, "Hello");
+    display.drawStr(18, 52, "Lemon");
+    display.sendBuffer();
+  }
 }
-}  // namespace
 
 void setup() {
   Serial.begin(115200);
